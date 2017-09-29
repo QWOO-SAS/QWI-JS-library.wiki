@@ -4,12 +4,12 @@ See below the different attributes you may set.
 
 |Name|Use|
 |---|--------------|
-|[src](#1.1-Attribute-src)|Set the source|
-|[canvas](#1.2-Attribute-canvas)|Set a particular existing canvas as the rendering canvas|
-|[ancestor](#1.3-Attribute-ancestor)|Set an ancestor|
-|[settings](#1.4-Attribute-settings)|Set rendering parameters|
-|[noautoload](#1.5-Attribute-noautoload)|Avoid auto loading|
-|[functions](#1.6-Attribute-functions)|Set some functions that will be called at precise moments|
+|[src](#11-Attribute-src)|Set the source|
+|[canvas](#12-Attribute-canvas)|Set a particular existing canvas as the rendering canvas|
+|[ancestor](#13-Attribute-ancestor)|Set an ancestor|
+|[settings](#14-Attribute-settings)|Set rendering parameters|
+|[noautoload](#15-Attribute-noautoload)|Avoid auto loading|
+|[functions](#16-Attribute-functions)|Set some functions that will be called at precise moments|
 
 In this chapter, we will see how to set theses attributes to exploit QWI capabilities.
 ## 1.1 Attribute : src
@@ -113,14 +113,14 @@ The table below gives an overview of the different pQWI public methods available
 
 |Name|Use|
 |----|---|
-|[reset](#3.1.1-Method-pQWI.reset)|Reset the pQWI structure|
-|[load](#3.1.2-Method-pQWI.load([object][,-attributes]))|Load a specified or any unloaded <qwi-div>|
-|[reload](#3.1.3-Method-pQWI.reload(hqwi-[,-attributes]))|Reload the specified pqwi with new settings|
-|[New](#3.1.4-Method-pQWI.New([attributes]))|Create (and load) a pqwi without adding a <qwi-div> to the document|
-|[free](#3.1.5-Method-pQWI.free(hqwi-[,-removeDOM]))|Remove a pqwi, and optionally the attached DOM element|
-|[find](#3.1.6-Method-pQWI.find(object))|Find a pqwi from its attached DOM element|
-|[get](#3.1.7-Method-pQWI.get(hqwi))|Get a pqwi object structure from its handle|
-|[destroy](#3.1.8-Method-pQWI.destroy())|Cleanly clear the whole pQWI structure and its pqwi childs|
+|[reset](#311-Method--pQWIreset)|Reset the pQWI structure|
+|[load](#312-Method--pQWIload--object--attributes)|Load a specified or any unloaded <qwi-div>|
+|[reload](#313-Method--pQWIreloadhqwi--attributes)|Reload the specified pqwi with new settings|
+|[New](#314-Method--pQWINewattributes)|Create (and load) a pqwi without adding a <qwi-div> to the document|
+|[free](#315-Method--pQWIfreehqwi--removeDOM)|Remove a pqwi, and optionally the attached DOM element|
+|[find](#316-Method--pQWIfindobject)|Find a pqwi from its attached DOM element|
+|[get](#317-Method--pQWIgethqwi)|Get a pqwi object structure from its handle|
+|[destroy](#318-Method--pQWIdestroy)|Cleanly clear the whole pQWI structure and its pqwi childs|
 
 ### 3.1.1 Method : pQWI.reset()
 **purpose**  

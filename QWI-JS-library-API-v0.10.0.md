@@ -4,12 +4,12 @@ See below the different attributes you may set.
 
 |Name|Use|
 |---|--------------|
-|src|Set the source|
-|canvas|Set a particular existing canvas as the rendering canvas|
-|ancestor|Set an ancestor|
-|settings|Set rendering parameters|
-|functions|Set some functions that will be called at precise moments|
-|noautoload|Avoid auto loading|
+|[src](#1.1-Attribute-src)|Set the source|
+|[canvas](#1.2-Attribute-canvas)|Set a particular existing canvas as the rendering canvas|
+|[ancestor](#1.3-Attribute-ancestor)|Set an ancestor|
+|[settings](#1.4-Attribute-settings)|Set rendering parameters|
+|[noautoload](#1.5-Attribute-noautoload)|Avoid auto loading|
+|[functions](#1.6-Attribute-functions)|Set some functions that will be called at precise moments|
 
 In this chapter, we will see how to set theses attributes to exploit QWI capabilities.
 ## 1.1 Attribute : src
@@ -87,6 +87,7 @@ noautoload simply avoids the specific \<qwi-div\> to be automatically decoded wh
 <qwi-div id=”myqwi” src=”/images/mybeautifulimage.qwi” noautoload></qwi-div>
 <script>QWI.load(document.getElementById(“myqwi”));</script>
 ```
+## 1.6 Attribute : functions
 # 2 Events
 The table below lists the different available events. They all are DOM level 3 standard events (mostly from media events), but note that their meaning may differ from the standard.
 
@@ -112,14 +113,14 @@ The table below gives an overview of the different pQWI public methods available
 
 |Name|Use|
 |----|---|
-|reset|Reset the pQWI structure|
-|load|Load a specified or any unloaded <qwi-div>|
-|reload|Reload the specified pqwi with new settings|
-|New|Create (and load) a pqwi without adding a <qwi-div> to the document|
-|free|Remove a pqwi, and optionally the attached DOM element|
-|find|Find a pqwi from its attached DOM element|
-|get|Get a pqwi object structure from its handle|
-|destroy||Cleanly clear the whole pQWI structure and its pqwi childs|
+|[reset](#3.1.1-Method-pQWI.reset)|Reset the pQWI structure|
+|[load](#3.1.2-Method-pQWI.load([object][,-attributes]))|Load a specified or any unloaded <qwi-div>|
+|[reload](#3.1.3-Method-pQWI.reload(hqwi-[,-attributes]))|Reload the specified pqwi with new settings|
+|[New](#3.1.4-Method-pQWI.New([attributes]))|Create (and load) a pqwi without adding a <qwi-div> to the document|
+|[free](#3.1.5-Method-pQWI.free(hqwi-[,-removeDOM]))|Remove a pqwi, and optionally the attached DOM element|
+|[find](#3.1.6-Method-pQWI.find(object))|Find a pqwi from its attached DOM element|
+|[get](#3.1.7-Method-pQWI.get(hqwi))|Get a pqwi object structure from its handle|
+|[destroy](#3.1.8-Method-pQWI.destroy())|Cleanly clear the whole pQWI structure and its pqwi childs|
 
 ### 3.1.1 Method : pQWI.reset()
 **purpose**  
@@ -204,7 +205,20 @@ Use this method when you need to get the a particular pqwi instance.
 ```JavaScript
 QWI.find(document.getElementById(“myqwi”));
 ```
-### 3.1.7 Method : pQWI.destroy()
+### 3.1.7 Method : pQWI.get(hqwi)
+**Purpose**  
+This method returns the pqwi instance referenced by its handle.  
+**Arguments**  
+- hqwi: the handle of the pqwi.  
+
+**Returns**  
+A pqwi structure.  
+**Usage**  
+Use this method when you need to launch pqwi methods.
+```JavaScript
+QWI.get(QWI.find(document.getElementById(“myqwi”)));
+```
+### 3.1.8 Method : pQWI.destroy()
 **Purpose**  
 This method stops any activity linked to the library, and totally deletes a pQWI instance.  
 **Arguments**  
@@ -241,12 +255,12 @@ The table below sums up the pqwi public methods
 
 |Name|Use|
 |----|---|
-|reset|Reset the pqwi structure|
-|load|Launch file processing|
-|play_pause|Play/pause an animation|
-|rewind|Rewind an animation|
-|goToPage|Show a given document page|
-|setStyle|set a CSS style of document|
+|[reset](#3.3.1-Method-pqwi.reset())|Reset the pqwi structure|
+|[load](#3.3.2-Method-pqwi.load())|Launch file processing|
+|[play_pause](#3.3.3-Method-pqwi.play_pause([value]))|Play/pause an animation|
+|[rewind](#3.3.4-Method-pqwi.rewind([frame-[,scene]]))|Rewind an animation|
+|[goToPage](#3.3.5-Method-pqwi.goToPage(page))|Show a given document page|
+|[setStyle](#3.3.6-Method-pqwi.setStyle(style,-name))|set a CSS style of document|
 
 ### 3.3.1 Method : pqwi.reset()
 **Purpose**  

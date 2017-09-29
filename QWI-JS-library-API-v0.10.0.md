@@ -193,7 +193,7 @@ QWI.free(QWI.find(document.getElementById(“myqwidiv”)), 1);
 ```
 ### 3.1.6 Method : pQWI.find(object)
 **Purpose**  
-This method finds the pqwi instance attached to a DOM object.  
+This method finds the pqwi instance attached to a given DOM object.  
 **Arguments**  
 - object: the DOM element reference.  
 
@@ -213,3 +213,89 @@ None.
 Nothing.  
 **Usage**  
 This method shall be called before unloading the document. It is automatically called in such conditions by the library itself, but for some reason, you might do it manually (say if you do not need anything more from the library in the course of the document life).  
+## 3.2 pqwi public properties
+The table below lists the public properties of pqwi structure. They can be read to get some information about the linked image/document.
+
+|Name|Description|
+|----|-----------|
+|object|Attached DOM object|
+|type|QWI type (1 : single image, 2 : multilayer/animation, 3 : slideshow, 4 : document)|
+|nbItems|number of image objects in the file (this may or not be equal to nbFrames)|
+|nbReadyViews|number of image objects decoded so far for each (sub)resolution index (QWI order: 0 is the smaller)|
+|width|image/animation width (only valid when type < 3)|
+|height|image/animation height (only valid when type < 3)|
+|topDrop|(sub)resolution decoded (only valid when qwi type < 3)|
+|topLayer|max resolution index available in the QWI file (qwi order: 0 is the smaller; only valid when type < 3)|
+|maxDrop|max resolution Drop (differs from topLayer only when file is split)|
+|split|split QWI file flag (if non null, some other files are required to get full resolution)|
+|frame_idx|index of the current frame in the current scene (only valid when qwi type = 2)|
+|scene_idx|index of the current scene (only valid when qwi type = 2)|
+|nbFrames|table of frames numbers in scenes (only valid when qwi type = 2)|
+|nbScenes|scenes number (only valid when qwi type = 2)|
+|playing|play(1)/pause(0) animation playing state|
+|pages|number of pages in document (type = 4)|
+|currentPage|currently displayed page number (type = 4)|
+
+## 3.3 pqwi public methods
+The table below sums up the pqwi public methods
+
+|Name|Use|
+|----|---|
+|reset|Reset the pqwi structure|
+|load|Launch file processing|
+|play_pause|Play/pause an animation|
+|rewind|Rewind an animation|
+|goToPage|Show a given document page|
+|setStyle|set a CSS style of document|
+
+### 3.3.1 Method : pqwi.reset()
+**Purpose**  
+This methods resets a pqwi structure.  
+**Arguments**  
+None.  
+**Usage**  
+You may call this method if ever you need to manually reset a particular pqwi structure.  
+### 3.3.2 Method : pqwi.load()
+**Purpose**  
+This method initiates file downloading, decoding and displaying.  
+**Arguments**  
+None.  
+**Usage**  
+You may call this method to process an images dynamically added to the DOM or placed after the library reference.  
+```JavaScript
+QWI.find(document.getElementById(“myqwi”)).load();
+```
+### 3.3.3 Method : pqwi.play_pause([value])
+**Purpose**  
+Without an argument, this methods toggles an animation playing state. With a value as argument, it will set it the latter to the requested state.  
+**Arguments**  
+- value: optionally, the value (0/false or 1/true) you want to set playing to.
+
+**Usage**  
+You may call this method on a user action to control an animation playing state.  
+### 3.3.4 Method : pqwi.rewind([frame [,scene]])
+**Purpose**  
+Without an argument, this method will rewind an animation to the first frame. With a value as argument, it will go to the frame designated by this value.  
+**Arguments**  
+- frame: optionally, a frame number to go to. If not defined, go to frame 0 of scene 0.
+- scene: optionally, a scene number to go to. If not defined, got to frame 'frame' of scene 0.
+
+**Usage**  
+You may call this method on a user action. With a non-zero argument, since animations are not videos, you must be aware that the visual result may be inconsistent, depending on the way the animation is build.
+### 3.3.5 Method : pqwi.goToPage(page)
+**Purpose**  
+This method allows to reach a particular page when the QWI file is a document.  
+**Arguments**  
+- page: a page number to go to.
+
+**Usage**  
+You may call this method on a user request to go to first, previous, next, last or given page.
+### 3.3.6 Method : pqwi.setStyle(style, name)
+**Purpose**  
+This method allows to set or modify a CSS style of a QWI document.  
+**Arguments**  
+- style: a string defining the CSS style.
+- name: the name of the style to set/modify
+
+**Usage**  
+This may be used to customize document rendering, since the content is sandboxed for security reasons and then, not modifiable through the DOM.

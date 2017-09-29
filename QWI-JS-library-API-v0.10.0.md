@@ -103,4 +103,113 @@ The table below lists the different available events. They all are DOM level 3 s
 |pause|When playing stops (animations only)|
 |seeked|When a seek operation was performed (animations only)|
 
-Actions may be attached to these events by usual methods. 
+Actions may be attached to these events by usual methods.
+# 3 JS interface
+qwiDec-0.10.0(-min).js library defines structure pQWI. This structure itself has a child structure called pqwi. The latter is for each item you add to the document, via the DOM or via JavaScript function call, while pQWI manages the global QWI thing.  
+In this chapter will describe the different public properties and methods available through pQWI & pqwi. QWI is the instance of pQWI created by the library, while qwi is the reference to the current pqwi when in methods and functions (equivalent of keyword ‘this’).
+## 3.1 pQWI public methods
+The table below gives an overview of the different pQWI public methods available.
+
+|Name|Use|
+|----|---|
+|reset|Reset the pQWI structure|
+|load|Load a specified or any unloaded <qwi-div>|
+|reload|Reload the specified pqwi with new settings|
+|New|Create (and load) a pqwi without adding a <qwi-div> to the document|
+|free|Remove a pqwi, and optionally the attached DOM element|
+|find|Find a pqwi from its attached DOM element|
+|get|Get a pqwi object structure from its handle|
+|destroy||Cleanly clear the whole pQWI structure and its pqwi childs|
+
+### 3.1.1 Method : pQWI.reset()
+**purpose**  
+This method allows to do a general reset of the whole pQWI instance. It will stop any unterminated decoding process, stop any animation playing, etc...  
+**Arguments**  
+None.  
+**Returns**  
+Nothing.  
+**Usage**  
+If you dynamically change the whole content of you document, there may be some decoding or animation in progress. Calling this method will stop everything (related to QWI).  
+```JavaScript 
+QWI.reset();
+```
+### 3.1.2 Method : pQWI.load([object][, attributes])
+**Purpose**  
+This method fires the processing of every unloaded <qwi-div> DOM object with no argument, and only the given one, otherwise.  
+**Arguments**  
+- object: optionally, a DOM object reference  
+- attributes: optionally, a JSON object defining a set of new attributes.  
+
+**Returns**  
+Nothing.  
+**Usage**  
+If you dynamically add <qwi-div> objects to the document at run time, instantiate some with the noautoload attribute or instantiate some others after the library reference, it is necessary to call this function. You may choose which particular one to process, or call the function with no argument to load every added ones.
+```JavaScript
+QWI.load(document.getElementById(“myqwidiv”), 
+		{“src”:”myimage.qwi”,”settings”:{“substitute”:0},”class”:”fullscreen”});
+```
+### 3.1.3 Method : pQWI.reload(hqwi [, attributes])
+**Purpose**  
+This method reloads an already processed pqwi, presumably with new attributes.  
+**Arguments**  
+- hqwi: a pqwi handle, as returned by pQWI.get() or pQWI.New() methods.  
+- attributes: optionally, a JSON object defining a set of new or modified attributes.  
+
+**Returns**  
+Nothing.  
+**Usage**  
+This method is useful when you want to change a parameter of a given pqwi that modifies the rendering.
+```JavaScript
+QWI.reload(QWI.find(getElementById(“myqwidiv”)), {“canvas”:getElementById(“mynewcanvas”), “settings”:{"resolutionDrop":0}});
+```
+### 3.1.4 Method : pQWI.New([attributes])
+Please care the typo.  
+**Purpose**  
+This function creates a new pqwi object independent of any DOM object.  
+**Arguments**  
+- attributes: optionally, a JSON object defining a set of attributes  
+
+**Returns**  
+A handle associated to the created pqwi structure.  
+**Usage**  
+This method may be called to create a pqwi element purely in the JavaScript space. The displaying may be set on an existing canvas.
+```JavaScript
+var myqwi = QWI.New({id:”myqwiid”, src:”myimage.qwi”, 								     canvas:document.getElementById(“mycanvas”)}); 
+```
+### 3.1.5 Method : pQWI.free(hqwi [, removeDOM])
+**Purpose**  
+This method will stop any activity on the given pqwi instance, and will delete it. The related DOM object(s) may optionally be removed too.  
+**Arguments**  
+- hqwi: a pqwi handle, as returned by pQWI.New() or pQWI.get().  
+- removeDOM: optionally, a non-zero value.  
+
+**Returns**  
+Nothing.  
+**Usage**  
+This definitely is the method you should call when willing to dynamically remove a <qwi-div>, since removing it from the DOM does not release the attached processes and memory.  
+You may also call it after a manual creation of a pqwi instance with pQWI.New().
+```JavaScript
+QWI.free(QWI.find(document.getElementById(“myqwidiv”)), 1);
+```
+### 3.1.6 Method : pQWI.find(object)
+**Purpose**  
+This method finds the pqwi instance attached to a DOM object.  
+**Arguments**  
+- object: the DOM element reference.  
+
+**Returns**  
+A handle associated to the pqwi structure.  
+**Usage**  
+Use this method when you need to get the a particular pqwi instance.
+```JavaScript
+QWI.find(document.getElementById(“myqwi”));
+```
+### 3.1.7 Method : pQWI.destroy()
+**Purpose**  
+This method stops any activity linked to the library, and totally deletes a pQWI instance.  
+**Arguments**  
+None.  
+**Returns**  
+Nothing.  
+**Usage**  
+This method shall be called before unloading the document. It is automatically called in such conditions by the library itself, but for some reason, you might do it manually (say if you do not need anything more from the library in the course of the document life).  

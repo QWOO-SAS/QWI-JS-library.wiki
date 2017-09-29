@@ -4,12 +4,12 @@ See below the different attributes you may set.
 
 |Name|Use|
 |---|--------------|
-|[src](#11-Attribute-src)|Set the source|
-|[canvas](#12-Attribute-canvas)|Set a particular existing canvas as the rendering canvas|
-|[ancestor](#13-Attribute-ancestor)|Set an ancestor|
-|[settings](#14-Attribute-settings)|Set rendering parameters|
-|[noautoload](#15-Attribute-noautoload)|Avoid auto loading|
-|[functions](#16-Attribute-functions)|Set some functions that will be called at precise moments|
+|[src](#11-Attribute--src)|Set the source|
+|[canvas](#12-Attribute--canvas)|Set a particular existing canvas as the rendering canvas|
+|[ancestor](#13-Attribute--ancestor)|Set an ancestor|
+|[settings](#14-Attribute--settings)|Set rendering parameters|
+|[noautoload](#15-Attribute--noautoload)|Avoid auto loading|
+|[functions](#16-Attribute--functions)|Set some functions that will be called at precise moments|
 
 In this chapter, we will see how to set theses attributes to exploit QWI capabilities.
 ## 1.1 Attribute : src

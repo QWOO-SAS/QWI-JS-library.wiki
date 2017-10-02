@@ -13,7 +13,8 @@ See below the different attributes you may set.
 
 In this chapter, we will see how to set theses attributes to exploit QWI capabilities.
 ## 1.1 Attribute : src
-Depending on your needs, there are many ways to set the src attribute.
+src has the exact same meaning as in \<img\> tag.  
+Depending on your needs, there are many ways to set this attribute.
 ### 1.1.1 URL
 The simplest and most intuitive way is to set src as an URL. The file will be downloaded, and displayed.
 ```HTML
@@ -29,7 +30,7 @@ As with \<img\> tag, it is also possible to set src attribute to a Base64 or Bas
 <qwi-div src=”data:image/qwi;base85Custom,0,2cEh;sp>Gt(((()(((,@(+K>H((((H=y46w(((,8(MEre(CC1)(0ypotco,JjU@hLbA).sC_>{4f3Kn<DBCUYnmE6Gonz0f*UKJ{(()QRed<oh(/qz{O^JP5pD_~rSy-z(9yexeC_>{Gz2RqGwfu1tI|=~E(CFpSv0Qhr8nB5@QP0)NB*UYFyIr0)P7~zbyTJ]LYS5txh4;/L-X,(8*80/*wlm^s)_ieyYP]Vop>I>)ZWor>RH[VXgN,lC]uDn*V47T*:QT*7I_=KaxwvdyPTnpT92E/s@nyj6ad3Y12,7*zT>HYxY_7c^uKdRijtrRuSXN;F=)LUh^2~J<32ee=2ZWWHV;RJw,nJs_rw7ZTTx,]Aq)7.US31h[dOd=gn77d]U9Y2McB:7a<|HJs6VnBjGA]~j^PjUd^jJ3LpY:GeH[{hR[5W,svMnE=tf:j7,w*]oJV<B4A0f0uV(DVD9rD,;KIQ_9QOPGz(3(6o((+o/((()?(+K>h!((,UVqYC4ZQ:t,x<w6y@((((3(4y(O((((|(CUP]((*Pn)s:Nh(-(lm)D)+vgcYa7UNNk0((MU+!!(663m!!!ed;F>()HwdWU]|O>aBJ8c{A6K(.NM6qwy0J”></qwi-div>
 ```
 ### 1.1.3 Array of URLs
-To use the progressive loading feature of QWI, this is the thing to use. Whether you use the get_file.php provided with the lib, or prefer to use an already split QWI, src must be set as an array of URLs, with target files correctly ordered on the layers point of view. Please refer to the get_file.php chapter to learn how to use it.
+To use the progressive loading feature of QWI, this is the way to use. Whether you use the get_file.php provided with the lib, or prefer to use an already split QWI, src must be set as an array of URLs, with target files correctly ordered on the layers point of view. Please refer to the get_file.php chapter to learn how to use it.
 The array shall be JSON compatible. Therefore, it is necessary to set strings with double quotes. 
 ```HTML
 <qwi-div src=’[“/images/mybeautifulimage_part1.qwi”, “/images/mybeautifulimage_part2.qwi“]’> </qwi-div>
@@ -44,8 +45,9 @@ This attribute allows to display the QWI file content on an existing canvas. If 
 <qwi-div src=”myfile.qwi” canvas=”mycanvas”></qwi-div>
 ```
 ## 1.3 Attribute : ancestor
-Let’s consider that you want to get a thumbnail of a picture, and when user clicks on it, a pop-up opens with a full size of this same picture. QWI offers the possibility to get these two (or more) views from the same file, and to load only the needed data when necessary.  The ancestor attribute makes the link between related parts.
-If the ancestor has loaded the full file, the src attribute of the new item can be omitted.
+ancestor parameter indicates which \<qwi-div\> the actual is derived from. This mainly allows to use the partial loading feature of QWI, but also to save the computing time of the ancestor in the decoding process of the view.  
+Let’s consider you want to get a thumbnail of a picture, and when user clicks on it, a pop-up opens with a full size of this same picture. QWI offers the possibility to get these two (or more) views from the same file, and to load only the needed data when necessary.  
+If the ancestor has loaded the full file, the src attribute of the new item can be omitted.  
 The ancestor shall be identified by its id string.
 ```HTML
 <qwi-div id=”#1” src=”get_file.php?endw=300&name=images/mybeautifulimage.qwi”> </qwi-div>

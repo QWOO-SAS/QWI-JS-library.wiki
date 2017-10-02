@@ -98,8 +98,8 @@ The table below shows the variables that can be set.
 |type|integer in 1 to 4|Overrides internally defined QWI type|
 |nbScenes|integer| Sets the number of scenes of an animation|
 |nbFrames|array of integers|Sets the number of frames per scene|
-|createobjects|string|Sets the [createobjects](341-method--createobjectresolutiondrop) function|
-|framesequence|string|Sets the [framesequence](342-method--framesequence) function|
+|createobjects|string|Sets the [createobjects](#341-method--createobjectsresolutiondrop) function|
+|framesequence|string|Sets the [framesequence](#342-method--framesequence) function|
 ```HTML
 <qwi-div src=”/images/mybeautifulimage.qwi” script='{"type":1}'></qwi-div>
 ```

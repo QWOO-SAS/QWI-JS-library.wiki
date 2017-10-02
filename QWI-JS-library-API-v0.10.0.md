@@ -90,6 +90,18 @@ noautoload simply avoids the specific \<qwi-div\> to be automatically decoded wh
 <script>QWI.load(document.getElementById(“myqwi”));</script>
 ```
 ## 1.6 Attribute : script
+This attribute allows to pass a script as a JSON object. It will override integrated script if any. This is mainly useful to debug a script before integrating it in a QWI file.  
+The table below shows the variables that can be set.  
+|Name|Type|Description|
+|----|----|-----------|
+|type|integer in 1 to 4|Overrides internally defined QWI type|
+|nbScenes|integer| Sets the number of scenes of an animation|
+|nbFrames|array of integers|Sets the number of frames per scene|
+|createobjects|string|Sets the [createobjects](341-method--createobjectresolutiondrop) function|
+|framesequence|string|Sets the [framesequence](342-method--framesequence) function|
+```HTML
+<qwi-div src=”/images/mybeautifulimage.qwi” script='{"type":1}'></qwi-div>
+```
 # 2 Events
 The table below lists the different available events. They all are DOM level 3 standard events (mostly from media events), but note that their meaning may differ from the standard.
 

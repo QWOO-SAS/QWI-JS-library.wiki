@@ -91,7 +91,8 @@ noautoload simply avoids the specific \<qwi-div\> to be automatically decoded wh
 ```
 ## 1.6 Attribute : script
 This attribute allows to pass a script as a JSON object. It will override integrated script if any. This is mainly useful to debug a script before integrating it in a QWI file.  
-The table below shows the variables that can be set.  
+The table below shows the variables that can be set.
+
 |Name|Type|Description|
 |----|----|-----------|
 |type|integer in 1 to 4|Overrides internally defined QWI type|

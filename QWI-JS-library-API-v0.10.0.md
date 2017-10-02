@@ -50,7 +50,7 @@ The ancestor shall be identified by its id string.
 ```HTML
 <qwi-div id=”#1” src=”get_file.php?endw=300&name=images/mybeautifulimage.qwi”> </qwi-div>
 <div class="popup">
-  <qwi-div id="#2" src=”get_file.php?startw=300&name=/images/mybeautifulimage.qwi” ancestor=”#1” noautoload> </qwi-div>
+  <qwi-div id="#2" ancestor=”#1” src=”get_file.php?startw=300&name=/images/mybeautifulimage.qwi” noautoload> </qwi-div>
 </div>
 <script>
     document.getElementById("#1").onclick = function(){

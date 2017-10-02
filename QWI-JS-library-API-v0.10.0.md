@@ -4,12 +4,12 @@ See below the different attributes you may set.
 
 |Name|Use|
 |---|--------------|
-|[src](#11-Attribute--src)|Set the source|
-|[canvas](#12-Attribute--canvas)|Set a particular existing canvas as the rendering canvas|
-|[ancestor](#13-Attribute--ancestor)|Set an ancestor|
-|[settings](#14-Attribute--settings)|Set rendering parameters|
-|[noautoload](#15-Attribute--noautoload)|Avoid auto loading|
-|[functions](#16-Attribute--functions)|Set some functions that will be called at precise moments|
+|[src](#11-attribute--src)|Set the source|
+|[canvas](#12-attribute--canvas)|Set a particular existing canvas as the rendering canvas|
+|[ancestor](#13-attribute--ancestor)|Set an ancestor|
+|[settings](#14-attribute--settings)|Set rendering parameters|
+|[noautoload](#15-attribute--noautoload)|Avoid auto loading|
+|[functions](#16-attribute--functions)|Set some functions that will be called at precise moments|
 
 In this chapter, we will see how to set theses attributes to exploit QWI capabilities.
 ## 1.1 Attribute : src
@@ -113,14 +113,14 @@ The table below gives an overview of the different pQWI public methods available
 
 |Name|Use|
 |----|---|
-|[reset](#311-Method--pQWIreset)|Reset the pQWI structure|
-|[load](#312-Method--pQWIload--object--attributes)|Load a specified or any unloaded <qwi-div>|
-|[reload](#313-Method--pQWIreloadhqwi--attributes)|Reload the specified pqwi with new settings|
-|[New](#314-Method--pQWINewattributes)|Create (and load) a pqwi without adding a <qwi-div> to the document|
-|[free](#315-Method--pQWIfreehqwi--removeDOM)|Remove a pqwi, and optionally the attached DOM element|
-|[find](#316-Method--pQWIfindobject)|Find a pqwi from its attached DOM element|
-|[get](#317-Method--pQWIgethqwi)|Get a pqwi object structure from its handle|
-|[destroy](#318-Method--pQWIdestroy)|Cleanly clear the whole pQWI structure and its pqwi childs|
+|[reset](#311-method--pqwireset)|Reset the pQWI structure|
+|[load](#312-method--pqwiloadobject-attributes)|Load a specified or any unloaded <qwi-div>|
+|[reload](#313-method--pqwireloadhqwi--attributes)|Reload the specified pqwi with new settings|
+|[New](#314-method--pqwinewattributes)|Create (and load) a pqwi without adding a <qwi-div> to the document|
+|[free](#315-method--pqwifreehqwi--removedom)|Remove a pqwi, and optionally the attached DOM element|
+|[find](#316-method--pqwifindobject)|Find a pqwi from its attached DOM element|
+|[get](#317-method--pqwigethqwi)|Get a pqwi object structure from its handle|
+|[destroy](#318-method--pqwidestroy)|Cleanly clear the whole pQWI structure and its pqwi childs|
 
 ### 3.1.1 Method : pQWI.reset()
 **purpose**  
@@ -255,12 +255,12 @@ The table below sums up the pqwi public methods
 
 |Name|Use|
 |----|---|
-|[reset](#3.3.1-Method-pqwi.reset())|Reset the pqwi structure|
-|[load](#3.3.2-Method-pqwi.load())|Launch file processing|
-|[play_pause](#3.3.3-Method-pqwi.play_pause([value]))|Play/pause an animation|
-|[rewind](#3.3.4-Method-pqwi.rewind([frame-[,scene]]))|Rewind an animation|
-|[goToPage](#3.3.5-Method-pqwi.goToPage(page))|Show a given document page|
-|[setStyle](#3.3.6-Method-pqwi.setStyle(style,-name))|set a CSS style of document|
+|[reset](#331-method--pqwireset)|Reset the pqwi structure|
+|[load](#332-method--pqwiload)|Launch file processing|
+|[play_pause](#333-method--pqwiplay_pausevalue)|Play/pause an animation|
+|[rewind](#334-method--pqwirewindframe-scene)|Rewind an animation|
+|[goToPage](#335-method--pqwigotopagepage)|Show a given document page|
+|[setStyle](#336-method--pqwisetstylestyle-name)|set a CSS style of document|
 
 ### 3.3.1 Method : pqwi.reset()
 **Purpose**  

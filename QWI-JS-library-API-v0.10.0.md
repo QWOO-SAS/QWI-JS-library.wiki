@@ -356,11 +356,11 @@ This method is called to define the rendering scenario, mainly for animations, b
 A scenario is made of a set of scenes, each scene is made of a set of frames, and each frame is a combination of image objects, those encoded in the file and/or those created with createobjects custom method, optionally modified (translated, scaled, ...).  
 Each object is identified by its index (order in the file from 0 for encoded images, and as set by  object_index in makeObject call in createObjects).  
 **Call**  
-framesequence is called once at load time.
+framesequence is called once at load time.  
 **Arguments**  
 None.  
 **Returns**  
-This method shall return an object built according to the following rules:
+This method shall return an object built according to the following rules:  
 - Returned object is an array of qwi.nbScenes elements. Let’s call it retArray.
 - Each element retArray[scene] of retArray is an array of qwi.nbFrames elements.
 - Each element retArray[scene][frame] of retArray[scene] is an object defining duration, next, sequence.
